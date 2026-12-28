@@ -1,14 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import type { ComponentProps } from "react"
 import { FlaskRoundIcon as Flask } from "lucide-react"
 import { LanguageSwitch } from "./LanguageSwitch"
 import { useLanguage } from "@/app/contexts/LanguageContext"
 import { translate } from "@/app/utils/translate"
 
 export function Navigation() {
-  const router = useRouter()
   const { language } = useLanguage()
 
   return (
@@ -45,15 +44,12 @@ export function Navigation() {
   )
 }
 
-function NavLink({ href, children, ...props }) {
+function NavLink(props: ComponentProps<typeof Link>) {
   return (
     <Link
-      href={href}
       className="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium"
       {...props}
-    >
-      {children}
-    </Link>
+    />
   )
 }
 
