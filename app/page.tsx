@@ -3,12 +3,22 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { ArrowRight, Microscope, FlaskRound, Dna, ChevronRight, Beaker, Brain, Users } from "lucide-react"
+import { ArrowRight, Microscope, FlaskRound, Dna, ChevronRight, Beaker, Brain, Users, type LucideIcon } from "lucide-react"
 import { motion } from "framer-motion"
 import { useLanguage } from "@/app/contexts/LanguageContext"
 import { translate } from "@/app/utils/translate"
 
-const FeatureCard = ({ titleKey, descriptionKey, icon: Icon, link, buttonTextKey }) => {
+type TranslationKey = Parameters<typeof translate>[0]
+
+interface FeatureCardProps {
+  titleKey: TranslationKey
+  descriptionKey: TranslationKey
+  icon: LucideIcon
+  link: string
+  buttonTextKey: TranslationKey
+}
+
+const FeatureCard = ({ titleKey, descriptionKey, icon: Icon, link, buttonTextKey }: FeatureCardProps) => {
   const { language } = useLanguage()
   return (
     <motion.div
@@ -42,7 +52,6 @@ export default function Home() {
     <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
       <header className="bg-blue-600 text-white py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-700 opacity-50 transform -skew-y-6"></div>
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url('/images/dna-pattern.png')", backgroundSize: "cover" }}></div>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,17 +121,14 @@ export default function Home() {
               </p>
               <h3 className="text-xl font-semibold mb-4 text-blue-700">{translate('keyFeatures', language)}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                {[
-                  {
-                    icon: Beaker,
-                    textKey: 'feature1',
-                  },
+                {([
+                  { icon: Beaker, textKey: 'feature1' },
                   { icon: Users, textKey: 'feature2' },
                   { icon: FlaskRound, textKey: 'feature3' },
                   { icon: Brain, textKey: 'feature4' },
                   { icon: Dna, textKey: 'feature5' },
-                ].map((feature, index) => (
-                  <div key={index} className="flex items-start bg-blue-50 p-4 rounded-lg">
+                ] as const).map((feature) => (
+                  <div key={feature.textKey} className="flex items-start bg-blue-50 p-4 rounded-lg">
                     <feature.icon className="w-6 h-6 text-blue-600 mr-3 flex-shrink-0" />
                     <span className="text-gray-800">{translate(feature.textKey, language)}</span>
                   </div>

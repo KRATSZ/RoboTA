@@ -6,6 +6,7 @@ export const translations = {
     virtualLab: "Virtual Lab",
     realLab: "Real Lab",
     resources: "Resources",
+    menu: "Menu",
     dataAnalyze: "Data Analyze",
     help: "Help",
     
@@ -169,6 +170,7 @@ export const translations = {
     virtualLab: "虚拟实验室",
     realLab: "实际实验室",
     resources: "资源",
+    menu: "菜单",
     dataAnalyze: "数据分析",
     help: "帮助",
     
